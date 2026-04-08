@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OAuth Callback</title>
+  <style>
+    :root{
+      --bg:#000;--surface:#111;--line:#232323;--text:#fff;--muted:#8d8d8d;--accent:#1c69d4;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;background:var(--bg);color:var(--text);
+      font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(980px, calc(100% - 48px));margin:0 auto}
+    header{border-bottom:1px solid var(--line)}
+    .row{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .home{font-size:14px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+    main{padding:72px 0}
+    .meta{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+    h1{
+      margin:14px 0 18px;font-size:clamp(40px,6vw,64px);font-weight:300;letter-spacing:.02em;
+      line-height:1.02;text-transform:uppercase;
+    }
+    p{color:#d1d1d1;line-height:1.6}
+    .panel{
+      border:1px solid var(--line);
+      background:var(--surface);
+      padding:28px;
+    }
+    .status{
+      display:inline-block;
+      margin:0 0 18px;
+      padding:8px 12px;
+      border:1px solid var(--line);
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    pre{
+      margin:0;
+      background:#050505;
+      border:1px solid var(--line);
+      color:#fff;
+      padding:18px;
+      overflow:auto;
+      font-size:14px;
+      line-height:1.5;
+    }
+    .note{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap row">
+      <a class="home" href="index.html">Whoop Data Signals</a>
+      <a class="home" href="privacy.html">Privacy</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="meta">OAuth redirect endpoint</div>
+    <h1>Authorization callback</h1>
+    <p>This page displays the parameters returned by the OAuth provider. Use it for redirect verification and testing.</p>
+
+    <div class="panel">
+      <div id="status" class="status">Reading callback</div>
+      <pre id="result">Loading…</pre>
+      <div class="note">
+        For production use, exchange the authorization code on a secure backend rather than in the browser.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const payload = {
+      code: params.get("code"),
+      state: params.get("state"),
+      error: params.get("error"),
+      error_description: params.get("error_description")
+    };
+
+    const status = document.getElementById("status");
+    if (payload.error) {
+      status.textContent = "Authorization error";
+      status.style.borderColor = "#7a1f1f";
+    } else if (payload.code) {
+      status.textContent = "Authorization code received";
+      status.style.borderColor = "#1c69d4";
+    } else {
+      status.textContent = "No OAuth parameters found";
+    }
+
+    document.getElementById("result").textContent = JSON.stringify(payload, null, 2);
+  </script>
+</body>
+</html>

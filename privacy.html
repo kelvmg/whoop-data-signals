@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Policy</title>
+  <style>
+    :root{
+      --bg:#000;--surface:#111;--line:#232323;--text:#fff;--muted:#8d8d8d;--accent:#1c69d4;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;background:var(--bg);color:var(--text);
+      font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(980px, calc(100% - 48px));margin:0 auto}
+    header,footer{border-bottom:1px solid var(--line)}
+    header .row, footer .row{
+      min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    }
+    .home{font-size:14px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+    main{padding:72px 0}
+    .meta{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+    h1{
+      margin:14px 0 28px;font-size:clamp(40px,6vw,64px);font-weight:300;letter-spacing:.02em;
+      line-height:1.02;text-transform:uppercase;
+    }
+    .panel{
+      border:1px solid var(--line);background:var(--surface);
+    }
+    .section{
+      padding:28px;border-bottom:1px solid var(--line);
+    }
+    .section:last-child{border-bottom:none}
+    h2{
+      margin:0 0 14px;font-size:24px;font-weight:400;line-height:1.1;text-transform:uppercase;
+    }
+    p,li{color:#cfcfcf;line-height:1.6;font-size:16px}
+    ul{margin:0;padding-left:18px}
+    .notice{
+      margin-top:24px;padding:20px;border-left:3px solid var(--accent);background:#0d0d0d;color:#fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap row">
+      <a class="home" href="index.html">Whoop Data Signals</a>
+      <a class="home" href="terms.html">Terms</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="meta">Public policy page</div>
+    <h1>Privacy policy</h1>
+
+    <div class="panel">
+      <section class="section">
+        <h2>Overview</h2>
+        <p>This application accesses Whoop-related data only after explicit user authorization.</p>
+      </section>
+
+      <section class="section">
+        <h2>Data we may process</h2>
+        <ul>
+          <li>Sleep-related metrics and summaries</li>
+          <li>Recovery indicators</li>
+          <li>Strain and activity-related metrics</li>
+          <li>Basic identifiers required to maintain the integration</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>How data is used</h2>
+        <p>
+          Data may be used to provide analytics, dashboards, interpretations, visualizations,
+          readiness summaries, and product features related to wellness or training insights.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Sharing</h2>
+        <p>
+          Personal data is not sold. Data is not shared with third parties except when necessary
+          to operate the service, protect security, comply with law, or provide infrastructure used by the service.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Retention and deletion</h2>
+        <p>
+          Data is retained only as long as reasonably necessary for product operation, troubleshooting,
+          compliance, and security. Users may request deletion of stored data where applicable.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>User controls</h2>
+        <p>
+          Users may revoke access through their account settings with the data provider and may contact the service operator
+          to request deletion or ask privacy-related questions.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Contact</h2>
+        <p>Replace before publishing: <strong>your@email.com</strong></p>
+      </section>
+    </div>
+
+    <div class="notice">
+      Replace the placeholder email and tailor retention / infrastructure wording to your actual backend before production use.
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap row">
+      <a class="home" href="index.html">Back to home</a>
+      <div class="meta">Whoop integration / privacy disclosure</div>
+    </div>
+  </footer>
+</body>
+</html>

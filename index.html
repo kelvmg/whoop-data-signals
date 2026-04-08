@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Whoop Data Signals</title>
+  <meta name="description" content="BMW-inspired premium dark landing page for a Whoop integration, privacy disclosures, and OAuth callback handling.">
+  <style>
+    :root{
+      --bg:#000000;
+      --surface:#0d0d0d;
+      --surface-2:#141414;
+      --line:#232323;
+      --text:#ffffff;
+      --muted:#8d8d8d;
+      --muted-2:#bbbbbb;
+      --accent:#1c69d4;
+      --accent-focus:#0653b6;
+      --max:1280px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+      line-height:1.15;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .wrap{
+      width:min(var(--max), calc(100% - 48px));
+      margin:0 auto;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+
+    header{
+      border-bottom:1px solid var(--line);
+      background:rgba(0,0,0,.92);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .nav{
+      min-height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+
+    .mark{
+      width:44px;
+      height:44px;
+      border:1px solid #fff;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      font-size:18px;
+      letter-spacing:.08em;
+    }
+
+    .brand-text{
+      font-size:18px;
+      font-weight:900;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .nav-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:24px;
+      align-items:center;
+    }
+
+    .nav-links a{
+      font-size:14px;
+      font-weight:900;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--muted-2);
+    }
+
+    .nav-links a:hover{color:#fff}
+
+    .hero{
+      padding:96px 0 84px;
+      border-bottom:1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)),
+        radial-gradient(circle at 88% 18%, rgba(28,105,212,.20), transparent 18%);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:48px;
+      align-items:end;
+    }
+
+    h1{
+      margin:14px 0 24px;
+      font-size:clamp(46px, 8vw, 72px);
+      font-weight:300;
+      letter-spacing:.02em;
+      line-height:1.02;
+      text-transform:uppercase;
+      max-width:10ch;
+    }
+
+    .lead{
+      color:var(--muted-2);
+      font-size:18px;
+      line-height:1.45;
+      max-width:58ch;
+      margin:0 0 28px;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:0;
+      border-top:1px solid var(--line);
+      margin-top:40px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:56px;
+      padding:0 20px;
+      border-right:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      background:transparent;
+      color:#fff;
+    }
+
+    .btn.primary{
+      background:var(--accent);
+    }
+
+    .btn:hover{background:var(--accent-focus)}
+    .btn.primary:hover{background:var(--accent-focus)}
+
+    .hero-panel{
+      background:var(--surface);
+      border:1px solid var(--line);
+      padding:28px;
+    }
+
+    .hero-panel h2{
+      margin:10px 0 18px;
+      font-size:28px;
+      font-weight:400;
+      line-height:1.15;
+      text-transform:uppercase;
+    }
+
+    .hero-panel p{
+      margin:0;
+      color:var(--muted-2);
+      line-height:1.5;
+      font-size:16px;
+    }
+
+    section.block{
+      padding:64px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .section-head{
+      display:grid;
+      grid-template-columns:.8fr 1.2fr;
+      gap:32px;
+      margin-bottom:28px;
+    }
+
+    .section-head h2{
+      margin:8px 0 0;
+      font-size:32px;
+      font-weight:400;
+      line-height:1.1;
+      text-transform:uppercase;
+    }
+
+    .section-head p{
+      margin:22px 0 0;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.55;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:0;
+      border-top:1px solid var(--line);
+      border-left:1px solid var(--line);
+    }
+
+    .card{
+      min-height:220px;
+      padding:26px;
+      border-right:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      background:var(--surface);
+    }
+
+    .card .kicker{
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      margin-bottom:18px;
+    }
+
+    .card h3{
+      margin:0 0 12px;
+      font-size:26px;
+      font-weight:400;
+      text-transform:uppercase;
+      line-height:1.1;
+    }
+
+    .card p{
+      margin:0;
+      color:var(--muted-2);
+      line-height:1.55;
+    }
+
+    .flow{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:0;
+      border-top:1px solid var(--line);
+      border-left:1px solid var(--line);
+    }
+
+    .step{
+      padding:24px;
+      background:#fff;
+      color:#262626;
+      border-right:1px solid #e7e7e7;
+      border-bottom:1px solid #e7e7e7;
+      min-height:190px;
+    }
+
+    .step .n{
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:#757575;
+      margin-bottom:16px;
+    }
+
+    .step h3{
+      margin:0 0 12px;
+      font-size:24px;
+      font-weight:400;
+      text-transform:uppercase;
+      line-height:1.1;
+    }
+
+    .step p{
+      margin:0;
+      color:#4b4b4b;
+      line-height:1.55;
+      font-size:15px;
+    }
+
+    .footer{
+      padding:28px 0 48px;
+      color:var(--muted);
+      font-size:13px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,.section-head,.cards,.flow{grid-template-columns:1fr}
+      .wrap{width:min(var(--max), calc(100% - 32px))}
+      h1{max-width:none}
+      .actions{display:grid}
+      .btn{border-right:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="mark">W</div>
+        <div class="brand-text">Whoop Data Signals</div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="callback.html">Callback</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="meta">BMW-inspired interface / Premium health data product</div>
+          <h1>Interpret Whoop data with precision</h1>
+          <p class="lead">
+            A premium static site for a Whoop-connected product: clear integration messaging,
+            privacy and terms pages for app review, and an OAuth callback screen ready for redirect handling.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="callback.html">Open callback</a>
+            <a class="btn" href="privacy.html">Privacy policy</a>
+            <a class="btn" href="terms.html">Terms of service</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="meta">Included pages</div>
+          <h2>Public shell for your integration</h2>
+          <p>
+            Designed for GitHub Pages. The callback page reads OAuth parameters from the URL,
+            while privacy and terms pages can be used during partner or app review.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="meta">Core signals</div>
+            <h2>From raw metrics to usable decisions</h2>
+          </div>
+          <p>
+            The integration is positioned around recovery, sleep, and strain interpretation.
+            Instead of showing isolated values, it frames data as a basis for pacing, trend analysis,
+            readiness guidance, and product-level summaries.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="kicker">01 / Recovery</div>
+            <h3>Readiness</h3>
+            <p>Translate recovery metrics into practical recommendations for effort, scheduling, and coaching workflows.</p>
+          </article>
+          <article class="card">
+            <div class="kicker">02 / Sleep</div>
+            <h3>Consistency</h3>
+            <p>Use duration, regularity, and accumulated sleep debt to contextualize downstream performance signals.</p>
+          </article>
+          <article class="card">
+            <div class="kicker">03 / Strain</div>
+            <h3>Workload</h3>
+            <p>Relate effort trends to sustainability, adaptation, and the pace of progression over time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="meta">Suggested OAuth path</div>
+            <h2>Minimal integration flow</h2>
+          </div>
+          <p>
+            Keep the public site static and move token exchange to a secure backend. The callback page here is intended
+            for redirect verification, debugging, and app-review visibility.
+          </p>
+        </div>
+
+        <div class="flow">
+          <article class="step">
+            <div class="n">Step 01</div>
+            <h3>Authorize</h3>
+            <p>Send users to the provider authorization screen with the exact registered redirect URI.</p>
+          </article>
+          <article class="step">
+            <div class="n">Step 02</div>
+            <h3>Return</h3>
+            <p>Receive code, state, and error parameters on the callback page after consent or denial.</p>
+          </article>
+          <article class="step">
+            <div class="n">Step 03</div>
+            <h3>Exchange</h3>
+            <p>Use a backend endpoint to exchange the code for tokens and request approved data scopes.</p>
+          </article>
+          <article class="step">
+            <div class="n">Step 04</div>
+            <h3>Interpret</h3>
+            <p>Convert raw metrics into trends, summaries, and user-facing decisions inside your app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <div>Whoop Data Signals / GitHub Pages ready</div>
+    <div>BMW-inspired design language for a premium dark UI</div>
+  </footer>
+</body>
+</html>
